@@ -45,12 +45,22 @@ def _parse_kline_csv(raw: bytes) -> pd.DataFrame:
     return out.dropna(subset=["timestamp_ms", "close"])
 
 
-def _download_zip_csv(url: str):
-    r = requests.get(url, timeout=60)
-    if r.status_code != 200:
-        return None
-    with zipfile.ZipFile(io.BytesIO(r.content)) as z:
-        return _parse_kline_csv(z.read(z.namelist()[0]))
+def _download_zip_csv(url: str, retries=5):
+    import time
+    for attempt in range(retries):
+        try:
+            r = requests.get(url, timeout=60)
+            if r.status_code == 404:
+                return None
+            r.raise_for_status()
+            with zipfile.ZipFile(io.BytesIO(r.content)) as z:
+                return _parse_kline_csv(z.read(z.namelist()[0]))
+        except Exception as e:
+            if attempt == retries - 1:
+                print(f"  FAILED after {retries} tries: {url} ({type(e).__name__})")
+                return None
+            time.sleep(min(2 ** attempt * 2, 30))
+    return None
 
 
 def _cached(url, cache_path, use_cache, stats):
