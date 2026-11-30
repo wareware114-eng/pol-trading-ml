@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+data/raw/*.parquet
+data/raw/*.json
+data/processed/*.parquet
+data/cache/**/*.parquet
+models/*.txt
+models/*.pkl
+mlruns/
+experiments/*.csv
+experiments/*.json
+.DS_Store

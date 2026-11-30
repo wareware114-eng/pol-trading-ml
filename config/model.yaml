@@ -1,0 +1,16 @@
+# モデル/評価設定 (docs/EXPERIMENT_PLAN.md)
+validation: expanding_walk_forward_with_embargo
+holdout_from: "2025-01-01"  # 一度だけ使用する
+costs_bp_roundtrip: {perp: 10, spot: 20, scenarios: [0, 10, 20]}
+baselines: [naive, buy_and_hold, tsmom, logistic_regression, log_har]
+specialists:
+  A_market: lightgbm
+  B_technical: xgboost
+  C_onchain: lightgbm
+  D_derivatives: catboost
+  E_macro: lightgbm
+  F_flows: suspended  # 無料データ未確認のため休止
+meta_candidates: [logistic_regression, lightgbm, simple_average]
+adoption:
+  ablation_min_sharpe_gain: 0.10
+  stacking_must_beat: [best_single, simple_average]

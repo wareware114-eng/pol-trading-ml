@@ -1,0 +1,8 @@
+# 特徴量設定 (docs/ML_SYSTEM_DESIGN.md)
+groups:
+  market: [btc_ret_lags, eth_ret_lags, eth_btc_ratio, rolling_corr]
+  technical: [momentum, rv, taker_buy_ratio]
+  derivatives: [funding_pct, funding_z, oi_log_change, ls_ratio_pct, taker_ratio]
+  onchain: [tvl_log_change, fees_log_change, dex_log_change, stable_supply_change]  # 日次・公表ラグ込みのみ
+  macro: [fred_daily]  # 営業日整合済みのみ
+available_at_required: true
