@@ -18,7 +18,7 @@ COST = 0.0015  # 片道15bp
 def tsmom(daily: pd.DataFrame, lookback: int) -> pd.Series:
     sig = np.log(daily["close"] / daily["close"].shift(lookback))
     weekly = (daily["date"].dt.day_of_week == 0)  # 月曜判定
-    pos = (sig > 0).where(weekly).ffill().fillna(0.0)
+    pos = (sig > 0).where(weekly).ffill().fillna(0.0).astype(float)
     ret = daily["close"].pct_change().fillna(0.0)
     pnl = pos.shift(1).fillna(0.0) * ret
     turnover = pos.diff().abs().fillna(0.0)
